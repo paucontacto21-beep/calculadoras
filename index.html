@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Debt Payoff & Savings Calculators 2027 | SmartSheetShopStudio</title><meta name="description" content="Free debt payoff calculator (snowball vs avalanche) and 52-week savings challenge calculator. See your debt-free date and how much you'll save in 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#214D5F;--navy2:#295C70;--or:#F2A541;--soft:#EEF3F5;--txt:#2B3A44;--muted:#6B7B86}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--txt);background:#F9F4ED}
+header{background:var(--navy);color:#fff;padding:36px 20px 56px}header .w{max-width:900px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;justify-content:space-between}.brand a{color:#fff;opacity:.8;font-weight:500;font-size:13px}
+h1{font-size:clamp(26px,5vw,40px);margin:22px 0 6px;line-height:1.15}header p{margin:0;opacity:.8;font-weight:300}
+main{max-width:900px;margin:-32px auto 40px;padding:0 14px}
+.card{background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(33,77,95,.12);padding:22px;margin-bottom:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.tabs button{border:0;border-radius:999px;padding:10px 16px;font:500 14px Poppins;background:var(--soft);color:var(--navy);cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff}
+table{width:100%;border-collapse:collapse}th{font-size:12px;text-align:left;color:var(--muted);font-weight:500;padding:4px}
+td{padding:4px}input,select{width:100%;padding:9px;border:1px solid #CFD8DE;border-radius:8px;font:14px Poppins;color:var(--txt)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:12px}.row label{flex:1;min-width:140px;font-size:12px;color:var(--muted)}
+.btn{background:var(--or);color:#1E3440;border:0;border-radius:999px;padding:11px 20px;font:700 14px Poppins;cursor:pointer;text-decoration:none;display:inline-block}
+.ghost{background:none;color:var(--navy);border:1px dashed #9FB2BD;border-radius:8px;padding:8px 12px;font:500 13px Poppins;cursor:pointer;margin-top:8px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.box{background:var(--soft);border-radius:12px;padding:16px}.box h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+.big{font-size:28px;font-weight:700;color:var(--navy)}.small{font-size:13px;color:var(--muted)}.warn{color:#B4443A;font-size:13px}
+.cta{background:var(--navy);color:#fff;border-radius:14px;padding:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.cta p{margin:4px 0 0;opacity:.85;font-weight:300;font-size:14px;max-width:520px}.cta h3{margin:0}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-top:14px;max-height:320px;overflow:auto}
+.weeks div{background:var(--soft);border-radius:8px;padding:6px 8px;font-size:12px}.weeks b{color:var(--navy)}
+.x{background:none;border:0;color:#9AA;cursor:pointer;font-size:18px}footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 30px}
+.hide{display:none}
+</style></head><body>
+<header><div class="w"><div class="brand"><span>▦ SmartSheetShopStudio</span><a href="es.html">Español</a></div><h1>Free money calculators for 2027</h1><p>No sign-up. Nothing is stored - everything runs in your browser.</p></div></header>
+<main>
+<div class="card"><div class="tabs"><button class="on" data-t="d">Debt payoff (snowball vs avalanche)</button><button data-t="s">52-week savings challenge</button></div>
+<section id="d"><p class="small">Enter your debts and how much extra you can pay each month. See your debt-free date with both methods.</p>
+<table><thead><tr><th>Debt name</th><th>Balance ($)</th><th>Interest % (APR)</th><th>Min. payment ($)</th><th></th></tr></thead><tbody id="debts"></tbody></table>
+<button class="ghost" id="add">+ Add debt</button>
+<div class="row"><label>Extra per month ($)<input id="extra" type="number" value="150" min="0"></label><button class="btn" id="go">Calculate</button></div>
+<div class="res" id="out"></div></section>
+<section id="s" class="hide"><p class="small">The classic challenge: save a little more every week. Choose your amounts.</p>
+<div class="row"><label>First week ($)<input id="f" type="number" value="1" min="0" step="0.5"></label><label>Weekly increase ($)<input id="st" type="number" value="1" min="0" step="0.5"></label>
+<label>Order<select id="md"><option value="a">Ascending</option><option value="d">Descending</option></select></label></div>
+<div class="res"><div class="box"><h3>You'll save in 52 weeks</h3><div class="big" id="tot"></div></div></div><div class="weeks" id="wk"></div></section></div>
+<div class="cta" id="cta"><div><h3>Want to track it every month?</h3><p id="ctad">Get the ready-made spreadsheet: payoff order, progress bars, payment log and dashboard. Excel + Google Sheets.</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="ctab" href="https://payhip.com/b/DdBIy">See the template</a><a class="btn" style="background:#fff" href="https://payhip.com/b/IBVb6">See the bundle (save 50%)</a></div></div>
+</main><footer>Estimates for guidance only, not financial advice. · © 2026 SmartSheetShopStudio</footer>
+<script>
+const C={"cur": "$", "lang": "en", "snow": "Snowball (smallest balance first)", "aval": "Avalanche (highest interest first)", "months": "months", "debtfree": "Debt-free", "interest": "Total interest", "order": "Payoff order", "never": "Your minimum payments don't cover the interest - increase the extra payment.", "wk": "Week", "cta_d": "Get the ready-made spreadsheet: payoff order, progress bars, payment log and dashboard. Excel + Google Sheets.", "cta_s": "Get the 52-week tracker with dashboard and chart, plus a printable version.", "l_debt": "https://payhip.com/b/DdBIy", "l_sav": "https://payhip.com/b/q42oA", "ex": [["Credit card", 3200, 22.9, 95], ["Car loan", 9800, 6.9, 260], ["Store card", 650, 26.9, 35]]};
+const fmt=v=>C.cur==='$'?'$'+Math.round(v).toLocaleString('en-US'):Math.round(v).toLocaleString('es-ES')+' €';
+const tb=document.getElementById('debts');
+function addRow(d){d=d||['',0,0,0];const tr=document.createElement('tr');tr.innerHTML=`<td><input value="${d[0]}"></td><td><input type="number" value="${d[1]}"></td><td><input type="number" step="0.1" value="${d[2]}"></td><td><input type="number" value="${d[3]}"></td><td><button class="x" title="x">×</button></td>`;tr.querySelector('.x').onclick=()=>{tr.remove();calc()};tb.appendChild(tr)}
+C.ex.forEach(addRow);document.getElementById('add').onclick=()=>addRow();
+function sim(debts,extra,key){let ds=debts.map(d=>({...d})).filter(d=>d.b>0);ds.sort(key);let m=0,int=0,order=[];const budget=ds.reduce((s,d)=>s+d.m,0)+extra;
+ while(ds.some(d=>d.b>0.005)&&m<600){m++;let avail=budget;ds.forEach(d=>{if(d.b>0){const i=d.b*d.r/1200;d.b+=i;int+=i}});
+  ds.forEach(d=>{if(d.b>0){const p=Math.min(d.m,d.b);d.b-=p;avail-=p}});
+  for(const d of ds){if(d.b>0&&avail>0){const p=Math.min(avail,d.b);d.b-=p;avail-=p}}
+  ds.forEach(d=>{if(d.b<=0.005&&!order.includes(d.n)){order.push(d.n)}});}
+ return {m,int,order,ok:m<600}}
+function calc(){const debts=[...tb.querySelectorAll('tr')].map((tr,i)=>{const v=[...tr.querySelectorAll('input')].map(x=>x.value);return{n:v[0]||('#'+(i+1)),b:+v[1]||0,r:+v[2]||0,m:+v[3]||0}});
+ const extra=+document.getElementById('extra').value||0;const now=new Date();
+ const out=[[C.snow,(a,b)=>a.b-b.b],[C.aval,(a,b)=>b.r-a.r]].map(([t,k])=>{const r=sim(debts,extra,k);
+  if(!r.ok)return `<div class="box"><h3>${t}</h3><p class="warn">${C.never}</p></div>`;
+  const d=new Date(now.getFullYear(),now.getMonth()+r.m,1);
+  return `<div class="box"><h3>${t}</h3><div class="big">${r.m} ${C.months}</div><div class="small">${C.debtfree}: ${d.toLocaleDateString(C.lang,{month:'long',year:'numeric'})}</div><p class="small">${C.interest}: <b>${fmt(r.int)}</b><br>${C.order}: ${r.order.join(' → ')}</p></div>`});
+ document.getElementById('out').innerHTML=out.join('')}
+document.getElementById('go').onclick=calc;tb.addEventListener('input',calc);document.getElementById('extra').oninput=calc;calc();
+function sav(){const f=+document.getElementById('f').value||0,s=+document.getElementById('st').value||0,d=document.getElementById('md').value;let cum=0,h='';
+ for(let w=1;w<=52;w++){const a=d==='d'?f+s*(52-w):f+s*(w-1);cum+=a;h+=`<div>${C.wk} ${w}<br><b>${fmt(a)}</b> · ${fmt(cum)}</div>`}
+ document.getElementById('tot').textContent=fmt(cum);document.getElementById('wk').innerHTML=h}
+['f','st','md'].forEach(i=>document.getElementById(i).oninput=sav);sav();
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.getElementById('d').classList.toggle('hide',b.dataset.t!=='d');document.getElementById('s').classList.toggle('hide',b.dataset.t!=='s');
+ document.getElementById('ctad').textContent=b.dataset.t==='d'?C.cta_d:C.cta_s;document.getElementById('ctab').href=b.dataset.t==='d'?C.l_debt:C.l_sav});
+if(location.hash==='#savings'||location.hash==='#ahorro')document.querySelector('[data-t=s]').click();
+</script></body></html>
